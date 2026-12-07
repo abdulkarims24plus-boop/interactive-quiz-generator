@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-mark: var(--mark);
+  --color-mark-foreground: var(--mark-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/*
+  Palette drawn from a machine-graded answer sheet:
+  pale form paper, graphite ink, the form's printed green,
+  and the grader's red pencil.
+*/
+:root {
+  color-scheme: light;
+  --background: oklch(0.975 0.008 155);
+  --foreground: oklch(0.23 0.02 160);
+  --card: oklch(0.995 0.003 155);
+  --card-foreground: oklch(0.23 0.02 160);
+  --popover: oklch(0.995 0.003 155);
+  --popover-foreground: oklch(0.23 0.02 160);
+  --primary: oklch(0.46 0.09 162);
+  --primary-foreground: oklch(0.985 0.005 155);
+  --secondary: oklch(0.93 0.025 160);
+  --secondary-foreground: oklch(0.3 0.06 162);
+  --muted: oklch(0.94 0.012 155);
+  --muted-foreground: oklch(0.47 0.02 160);
+  --accent: oklch(0.93 0.025 160);
+  --accent-foreground: oklch(0.3 0.06 162);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.985 0.005 155);
+  --mark: oklch(0.55 0.2 27);
+  --mark-foreground: oklch(0.985 0.005 155);
+  --border: oklch(0.86 0.03 160);
+  --input: oklch(0.82 0.035 160);
+  --ring: oklch(0.46 0.09 162);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@utility sheet-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2.25rem,
+    color-mix(in oklch, var(--primary) 9%, transparent) 2.25rem,
+    color-mix(in oklch, var(--primary) 9%, transparent) calc(2.25rem + 1px)
+  );
+}
